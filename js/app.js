@@ -3,7 +3,7 @@ import {
   today, addDays, HISTORY_START, RANGES, sampleDates,
 } from './core.js';
 import { I18N, currencyName, matches, fmtDate } from './i18n.js';
-import { fetchWorld, fetchCbu, fetchDayBack, fetchSeries, trimHistory } from './rates.js';
+import { fetchWorld, fetchCbu, fetchDayBack, fetchSeries, trimHistory, fetchBanks } from './rates.js';
 import { drawChart } from './chart.js';
 
 const $ = s => document.querySelector(s);
@@ -328,16 +328,48 @@ function paintDetailHead() {
   const q = quote(), v = known(q) && known(active) ? convert(amount, active, q, rates) : NaN;
   $('#dCopyT').textContent = Number.isFinite(v) ? `${T('copy')} ${fmt(v, lang)} ${q}` : T('copy');
   $('#dCopy').disabled = !Number.isFinite(v);
+  paintBanks();
   $('#dCopy').onclick = async () => {
     const t = fmt(v, lang).replace(/\s/g, '').replace('−', '-');
     if (await copyText(t)) toast(`${T('copied')}: ${t}`);
   };
 }
 
+/* Банки: только для пары с сумом и только для сегодняшнего курса */
+let banks = null, bankSide = 'buy', bankAll = false;
+function paintBanks() {
+  const [a, b] = pair(), c = a === 'UZS' ? b : b === 'UZS' ? a : null;
+  const host = $('#banks');
+  if (!c || !banks || asOf) { host.hidden = true; return; }
+  if (!banks.some(x => x.rates[c])) { host.hidden = true; return; }
+  host.hidden = false;
+  /* «Купить валюту» — это цена продажи банка: чем ниже, тем лучше */
+  const i = bankSide === 'buy' ? 1 : 0;
+  const offers = banks.filter(x => x.rates[c]?.[i]).map(x => ({ name: x.name, at: x.at, rate: x.rates[c][i] }))
+    .sort((x, y) => (bankSide === 'buy' ? x.rate - y.rate : y.rate - x.rate) || (x.name < y.name ? -1 : 1));
+  for (const n of $('#bSide').children) n.textContent = `${T(n.dataset.side === 'buy' ? 'bBuy' : 'bSell')} ${c}`;
+  const shown = bankAll ? offers : offers.slice(0, 5);
+  $('#bList').replaceChildren(...(offers.length ? shown.map(o => {
+    /* сумма сделки: если вводят валюту — сколько это в сумах, если сумы — сколько валюты */
+    const total = !(amount > 0) ? '' : active === c ? `${fmt(amount * o.rate, lang)} UZS` : active === 'UZS' ? `${fmt(amount / o.rate, lang)} ${c}` : '';
+    const when = new Date(o.at);
+    return h('li', {},
+      h('span', { className: 'who' }, h('b', {}, o.name), h('span', {}, `${fmtDate(today(when), lang, false)}, ${when.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })}`)),
+      h('span', { className: 'price' }, h('b', {}, fmt(o.rate, lang)), h('span', {}, total)));
+  }) : [h('li', { className: 'note' }, T('bNone'))]));
+  $('#bMore').hidden = offers.length <= 5;
+  $('#bMore').textContent = bankAll ? T('bLess') : `${T('bAll')} (${offers.length})`;
+}
+async function loadBanks() {
+  const next = await fetchBanks();
+  if (next !== banks) { banks = next; paintBanks(); }
+}
+
 const detailVisible = () => wide.matches || $('#dlgDetail').open;
 let chartKey = '', chartData = null, chartReq = 0;
 async function syncChart(force) {
   if (!detailVisible()) return;
+  loadBanks();
   const [a, b] = pair(), last = addDays(today(), -1), key = [a, b, range, last].join();
   if (key === chartKey && !force) return;
   chartKey = key;
@@ -470,6 +502,8 @@ function applyLang() {
   segment($('#setSource'), [['cbu', T('s_cbu')], ['market', T('s_market')]], source, v => { source = v; save('source', v); refreshUi(); });
   segment($('#setLang'), [['ru', 'Русский'], ['uz', 'O‘zbekcha'], ['en', 'English']], lang, v => { lang = v; save('lang', v); applyLang(); });
   segment($('#setTheme'), [['auto', T('t_auto')], ['light', T('t_light')], ['dark', T('t_dark')]], theme, v => { theme = v; save('theme', v === 'auto' ? null : v); applyTheme(); });
+  segment($('#bSide'), [['buy', T('bBuy')], ['sell', T('bSell')]], bankSide, v => { bankSide = v; paintBanks(); });
+  [...$('#bSide').children].forEach((n, i) => { n.dataset.side = i ? 'sell' : 'buy'; });
   segment($('#dRange'), Object.keys(RANGES).map(r => [r, T('r' + r)]), range, v => { range = v; save('range', v); syncChart(); });
   const t = today();
   $('#datePresets').replaceChildren(...[['d_yest', addDays(t, -1)], ['d_month', t.slice(0, 8) + '01'], ['d_year', addDays(t, -365)]]
@@ -514,6 +548,7 @@ $('#dateForm').onsubmit = e => { e.preventDefault(); $('#dlgDate').close(); show
 $('#asofBack').onclick = () => { dateReq++; asOf = null; refreshUi(); };
 $('#dSwap').onclick = () => { flipped = !flipped; paintDetailHead(); syncChart(); };
 $('#dShare').onclick = share;
+$('#bMore').onclick = () => { bankAll = !bankAll; paintBanks(); };
 $('#setInst').onclick = () => { $('#dlgSettings').close(); if (deferred) install(); else offerInstall(true); };
 $('#instB').onclick = install;
 $('#instX').onclick = () => { save('instX', Date.now()); $('#inst').hidden = true; };

@@ -1,5 +1,5 @@
 /* fx-hist-* — кэш истории курсов, им управляет js/rates.js */
-const C = 'fx-v10';
+const C = 'fx-v11';
 const SHELL = ['./', './index.html', './manifest.json', './css/app.css', './js/theme.js', './js/app.js', './js/core.js', './js/i18n.js',
   './js/rates.js', './js/chart.js', './fonts/onest-latin-wght-normal.woff2', './fonts/onest-cyrillic-wght-normal.woff2',
   './icon-180.png', './icon-192.png', './icon-512.png', ...['us', 'eu', 'ru', 'uz'].map(f => `./flags/${f}.svg`)];

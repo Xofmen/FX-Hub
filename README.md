@@ -23,6 +23,7 @@
 | `js/i18n.js` | Переводы, названия валют, поиск |
 | `js/app.js` | Интерфейс и состояние |
 | `api/cbu.mjs` | Vercel Function: резервный путь к курсу ЦБ с кэшем |
+| `api/banks.mjs` | Vercel Function: курсы покупки и продажи банков |
 | `sw.js` | Офлайн-режим |
 | `vercel.json` | Заголовки безопасности (CSP) и кэширования |
 
@@ -35,6 +36,12 @@
 - Рыночный курс: [open.er-api.com](https://open.er-api.com), резерв и история: [currency-api](https://github.com/fawazahmed0/exchange-api)
 
 Источники обновляются примерно раз в день, приложение проверяет их каждые 10 минут.
+
+## Курсы банков
+
+Раздел «Курсы в банках» появляется в подробностях пары с сумом, когда в Vercel задана переменная `ALLRATES_API_KEY`
+(Settings → Environment Variables, затем Redeploy). Ключ выдаёт [AllRatesToday](https://allratestoday.com/pricing);
+для публичного показа нужен платный тариф. Без ключа раздел скрыт. Ключ нельзя добавлять в репозиторий.
 
 ## Разработка
 

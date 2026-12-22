@@ -20,6 +20,7 @@ ru: {
   min:'Минимум', max:'Максимум', avg:'Среднее', change:'За период', table:'Значения таблицей', day:'Дата', rate:'Курс',
   chartNote:'График построен по рыночному курсу', chartFail:'Не удалось загрузить историю', retry:'Повторить', chartLoad:'Загружаем историю…',
   noRate:'Нет курса', sinceDay:'к прошлому курсу', author:'Разработал Sunnat', clear:'Очистить', linkCopied:'Ссылка скопирована',
+  banks:'Курсы в банках', bBuy:'Купить', bSell:'Продать', bAll:'Все банки', bLess:'Свернуть', bNone:'Банки не показывают этот курс', banksNote:'Курс в отделении или приложении банка может отличаться. Данные:',
   inst_t:'Установите на экран «Домой»', inst_d:'Открывается как приложение и работает без интернета', inst_b:'Установить',
   inst_ios:'Нажмите «Поделиться» в Safari, затем «На экран Домой»',
 },
@@ -37,6 +38,7 @@ uz: {
   min:'Minimum', max:'Maksimum', avg:'O‘rtacha', change:'Davr ichida', table:'Jadval ko‘rinishida', day:'Sana', rate:'Kurs',
   chartNote:'Grafik bozor kursi asosida tuzilgan', chartFail:'Tarixni yuklab bo‘lmadi', retry:'Qayta urinish', chartLoad:'Tarix yuklanmoqda…',
   noRate:'Kurs yo‘q', sinceDay:'oldingi kursga nisbatan', author:'Sunnat tomonidan ishlab chiqilgan', clear:'Tozalash', linkCopied:'Havola nusxalandi',
+  banks:'Banklardagi kurslar', bBuy:'Sotib olish', bSell:'Sotish', bAll:'Barcha banklar', bLess:'Yig‘ish', bNone:'Banklar bu kursni ko‘rsatmayapti', banksNote:'Bank bo‘limi yoki ilovasidagi kurs farq qilishi mumkin. Ma’lumot manbasi:',
   inst_t:'Bosh ekranga o‘rnating', inst_d:'Ilova kabi ochiladi va internetsiz ishlaydi', inst_b:'O‘rnatish',
   inst_ios:'Safari’da «Ulashish» tugmasini, so‘ng «Bosh ekranga qo‘shish»ni bosing',
 },
@@ -54,6 +56,7 @@ en: {
   min:'Low', max:'High', avg:'Average', change:'Over period', table:'Show as table', day:'Date', rate:'Rate',
   chartNote:'The chart uses the market rate', chartFail:'Could not load history', retry:'Try again', chartLoad:'Loading history…',
   noRate:'No rate', sinceDay:'vs previous rate', author:'Developed by Sunnat', clear:'Clear', linkCopied:'Link copied',
+  banks:'Bank rates', bBuy:'Buy', bSell:'Sell', bAll:'All banks', bLess:'Show less', bNone:'No bank quotes this rate', banksNote:'The rate at a branch or in a bank app may differ. Data:',
   inst_t:'Install on your home screen', inst_d:'Opens like an app and works offline', inst_b:'Install',
   inst_ios:'Tap Share in Safari, then “Add to Home Screen”',
 }};

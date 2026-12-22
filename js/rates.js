@@ -37,6 +37,16 @@ export async function fetchCbu(date) {
   return null;
 }
 
+/* Курсы банков. Если источник не подключён или недоступен, возвращает null и раздел не показывается. */
+let banks = null, banksAt = 0;
+export function fetchBanks() {
+  if (!banks || Date.now() - banksAt > 5 * 60e3) {
+    banksAt = Date.now();
+    banks = getJson('/api/banks').then(j => (Array.isArray(j.banks) ? j.banks : null)).catch(() => null);
+  }
+  return banks;
+}
+
 /* ---------- история: курсы прошедших дней не меняются, поэтому кэшируем навсегда ---------- */
 const mem = new Map(), HCACHE = 'fx-hist-1', MAX = 240;
 const store = () => ('caches' in self ? caches.open(HCACHE).catch(() => null) : Promise.resolve(null));
