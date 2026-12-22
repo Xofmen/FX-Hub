@@ -1,8 +1,8 @@
 const UZN = {USD:'AQSh dollari',EUR:'Yevro',RUB:'Rossiya rubli',UZS:'O‘zbekiston so‘mi',KZT:'Qozog‘iston tengesi',GBP:'Funt sterling',CNY:'Xitoy yuani',TRY:'Turk lirasi',AED:'BAA dirhami',KRW:'Janubiy Koreya voni',JPY:'Yapon iyenasi',CHF:'Shveytsariya franki',KGS:'Qirg‘iz somi',TJS:'Tojik somonisi',UAH:'Ukraina grivnasi',PLN:'Polsha zlotiysi',INR:'Hind rupiyasi',AZN:'Ozarbayjon manati',AFN:'Afg‘on afg‘oniy',TMT:'Turkman manati',GEL:'Gruziya larisi',AMD:'Arman drami',BYN:'Belarus rubli',CAD:'Kanada dollari',AUD:'Avstraliya dollari',SAR:'Saudiya riyoli',EGP:'Misr funti',ILS:'Isroil shekeli',CZK:'Chexiya kronasi',SEK:'Shvetsiya kronasi',NOK:'Norvegiya kronasi',DKK:'Daniya kronasi',MYR:'Malayziya ringgiti',SGD:'Singapur dollari',THB:'Tailand bati',IDR:'Indoneziya rupiyasi',VND:'Vyetnam dongi',BRL:'Braziliya reali',MXN:'Meksika pesosi',HKD:'Gonkong dollari',PKR:'Pokiston rupiyasi',IRR:'Eron riyoli',IQD:'Iroq dinori',KWD:'Kuvayt dinori',NZD:'Yangi Zelandiya dollari',ZAR:'Janubiy Afrika randi',HUF:'Vengriya forinti',RON:'Ruminiya leyi',BGN:'Bolgariya levi',MDL:'Moldova leyi',QAR:'Qatar riyoli',OMR:'Ummon riyoli',BHD:'Bahrayn dinori',JOD:'Iordaniya dinori',LBP:'Livan funti',BDT:'Bangladesh takasi',LKR:'Shri-Lanka rupiyasi',NPR:'Nepal rupiyasi',MNT:'Mo‘g‘uliston tugriki',PHP:'Filippin pesosi',TWD:'Tayvan dollari'};
 const EXTRA_NAMES = {
-  ru: { XAU: 'Золото, унция', XAG: 'Серебро, унция', BTC: 'Биткоин', ETH: 'Эфириум' },
-  uz: { XAU: 'Oltin, unsiya', XAG: 'Kumush, unsiya', BTC: 'Bitkoin', ETH: 'Efirium' },
-  en: { XAU: 'Gold, ounce', XAG: 'Silver, ounce', BTC: 'Bitcoin', ETH: 'Ethereum' },
+  ru: { XDR: 'СДР (МВФ)', XCG: 'Карибский гульден', XAU: 'Золото, унция', XAG: 'Серебро, унция', BTC: 'Биткоин', ETH: 'Эфириум' },
+  uz: { XDR: 'SDR (XVJ)', XCG: 'Karib guldeni', XAU: 'Oltin, unsiya', XAG: 'Kumush, unsiya', BTC: 'Bitkoin', ETH: 'Efirium' },
+  en: { XDR: 'SDR (IMF)', XCG: 'Caribbean guilder', XAU: 'Gold, ounce', XAG: 'Silver, ounce', BTC: 'Bitcoin', ETH: 'Ethereum' },
 };
 
 export const I18N = {

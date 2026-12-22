@@ -1,5 +1,5 @@
 /* Сеть: мировые курсы, ЦБ Узбекистана, история по дням */
-import { cleanRates, parseCbu, plausible, addDays, EXTRA } from './core.js';
+import { cleanRates, parseCbu, addDays, EXTRA } from './core.js';
 
 async function getJson(url, { ms = 8000, cache = 'no-cache' } = {}) {
   const c = new AbortController(), t = setTimeout(() => c.abort(), ms);
@@ -26,18 +26,13 @@ export async function fetchWorld() {
 }
 
 const CBU = 'https://cbu.uz/oz/arkhiv-kursov-valyut/json/';
-/* Свой /api/cbu → напрямую → прокси. world: промис мировых курсов для проверки ответа прокси. */
-export async function fetchCbu(date, world) {
-  const direct = date ? `${CBU}all/${date}/` : CBU;
-  for (const [url, trusted] of [
-    ['/api/cbu' + (date ? '?date=' + date : ''), true],
-    [direct, true],
-    ['https://api.allorigins.win/raw?url=' + encodeURIComponent(direct), false],
-  ]) {
+/* Напрямую у ЦБ, при сбое — через /api/cbu, где ответ хранится в кэше Vercel */
+export async function fetchCbu(date) {
+  for (const url of [date ? `${CBU}all/${date}/` : CBU, '/api/cbu' + (date ? '?date=' + date : '')]) {
     try {
       const cbu = parseCbu(await getJson(url, { ms: 7000 }));
-      if (cbu && (trusted || plausible(cbu, await world))) return cbu;
-    } catch { /* следующий источник */ }
+      if (cbu) return cbu;
+    } catch { /* следующий адрес */ }
   }
   return null;
 }

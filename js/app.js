@@ -9,7 +9,7 @@ import { drawChart } from './chart.js';
 const $ = s => document.querySelector(s);
 const REFRESH_MS = 10 * 60e3;         /* ЦБ и мировой источник обновляются раз в день — чаще опрашивать незачем */
 const TOP = ['UZS','USD','EUR','RUB','KZT','GBP','CNY','TRY','AED','KRW','JPY','CHF','KGS','TJS','UAH','PLN','INR','XAU','BTC'];
-const FLAGS = { EUR:'eu', XAF:'cm', XOF:'sn', XCD:'ag', XPF:'pf', ANG:'cw' };
+const FLAGS = { EUR:'eu', XAF:'cm', XOF:'sn', XCD:'ag', XPF:'pf', ANG:'cw', XCG:'cw' };
 const QUICK = [1, 100, 500, 1000, 10000];
 
 /* ---------- состояние ---------- */
@@ -56,7 +56,7 @@ const h = (tag, props = {}, ...kids) => {
 };
 function flag(c) {
   const f = h('span', { className: 'flag' }, c);
-  if (!EXTRA.includes(c)) {
+  if (!EXTRA.includes(c) && c !== 'XDR') {
     const img = h('img', { alt: '', loading: 'lazy', decoding: 'async' });
     img.onerror = () => img.remove();
     img.src = `flags/${(FLAGS[c] || c.slice(0, 2)).toLowerCase()}.svg`;
@@ -404,7 +404,7 @@ async function update() {
   $('#refresh').classList.add('spin');
   try {
     const world = fetchWorld().catch(() => null);
-    const [w, cbu] = await Promise.all([world, fetchCbu(null, world)]);
+    const [w, cbu] = await Promise.all([world, fetchCbu()]);
     cbuFailed = !cbu;
     if (w || cbu) {
       if (w) live.world = w;
@@ -452,7 +452,7 @@ async function showDate(date) {
   const req = ++dateReq;
   $('#refresh').classList.add('spin');
   const world = fetchDayBack(date).then(x => x.rates).catch(() => null);
-  const [w, cbu] = await Promise.all([world, fetchCbu(date, world)]);
+  const [w, cbu] = await Promise.all([world, fetchCbu(date)]);
   if (!busy) $('#refresh').classList.remove('spin');
   if (req !== dateReq) return;
   if (!w && !(cbu && source === 'cbu')) return toast(T('dateFail'));

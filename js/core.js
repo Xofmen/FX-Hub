@@ -1,13 +1,13 @@
 /* Чистая логика без DOM и сети: разбор сумм, калькулятор, формат чисел, курсы. Покрыта тестами (tests/). */
 
-export const EXTRA = ['XAU', 'XAG', 'BTC', 'ETH'];
+export const EXTRA = ['XAU', 'XAG', 'BTC', 'ETH'];   /* только во втором источнике */
 export const CODES = new Set((
   'AED AFN ALL AMD ANG AOA ARS AUD AWG AZN BAM BBD BDT BGN BHD BIF BMD BND BOB BRL BSD BTN BWP BYN BZD CAD CDF CHF CLP ' +
   'CNY COP CRC CUP CVE CZK DJF DKK DOP DZD EGP ERN ETB EUR FJD FKP GBP GEL GHS GIP GMD GNF GTQ GYD HKD HNL HTG HUF IDR ' +
   'ILS INR IQD IRR ISK JMD JOD JPY KES KGS KHR KMF KRW KWD KYD KZT LAK LBP LKR LRD LSL LYD MAD MDL MGA MKD MMK MNT MOP ' +
   'MRU MUR MVR MWK MXN MYR MZN NAD NGN NIO NOK NPR NZD OMR PAB PEN PGK PHP PKR PLN PYG QAR RON RSD RUB RWF SAR SBD SCR ' +
   'SDG SEK SGD SHP SLE SOS SRD SSP STN SYP SZL THB TJS TMT TND TOP TRY TTD TWD TZS UAH UGX USD UYU UZS VES VND VUV WST ' +
-  'XAF XCD XOF XPF YER ZAR ZMW').split(' ').concat(EXTRA));
+  'CNH FOK GGP IMP JEP XCG XDR XAF XCD XOF XPF YER ZAR ZMW').split(' ').concat(EXTRA));
 
 /* Оставляет только известные валюты с положительным числом: ответы API — недоверенные данные */
 export function cleanRates(src) {
@@ -136,13 +136,6 @@ export function parseCbu(arr) {
   if (!per.USD) return null;
   const toUsd = p => { const o = {}; if (p.USD) for (const c in p) o[c] = p.USD / p[c]; return o; };
   return { rates: toUsd(per), prev: toUsd(prev), date };
-}
-
-/* Ответ, пришедший через сторонний прокси, принимаем, только если он близок к мировому курсу */
-export function plausible(cbu, world, tolerance = 0.25) {
-  if (!cbu || !world || !world.UZS) return false;
-  const common = ['UZS', 'EUR', 'RUB', 'GBP', 'CNY', 'KZT', 'JPY'].filter(c => cbu.rates[c] && world[c]);
-  return common.length >= 3 && common.every(c => Math.abs(cbu.rates[c] / world[c] - 1) <= tolerance);
 }
 
 export function pctChange(from, to, now, before) {

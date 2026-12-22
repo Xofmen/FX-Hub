@@ -53,13 +53,6 @@ test('parseCbu: номинал, прошлый курс и отсев чужих
   assert.equal(c.parseCbu({}), null);
 });
 
-test('plausible отсекает подменённый курс', () => {
-  const world = { UZS: 12100, EUR: .91, RUB: 80, GBP: .8 }, ok = { rates: { UZS: 12000, EUR: .9, RUB: 80 } };
-  assert.ok(c.plausible(ok, world));
-  assert.ok(!c.plausible({ rates: { ...ok.rates, UZS: 1200 } }, world));
-  assert.ok(!c.plausible(ok, null));
-});
-
 test('cleanRates', () => assert.deepEqual(c.cleanRates({ usd: 1, EUR: '0.9', RUB: -1, KZT: null, FOO: 5 }), { USD: 1, EUR: .9 }));
 
 test('sampleDates', () => {

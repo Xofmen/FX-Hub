@@ -1,5 +1,5 @@
-/* Vercel Function: официальный курс ЦБ Узбекистана со своего домена.
-   cbu.uz не рассчитан на запросы из браузера, а чужие CORS-прокси могут подменить курс. */
+/* Vercel Function: резервный путь к официальному курсу ЦБ Узбекистана.
+   Приложение сначала обращается к cbu.uz напрямую; если он недоступен, выручает кэш Vercel. */
 const BASE = 'https://cbu.uz/oz/arkhiv-kursov-valyut/json/';
 
 export default async function handler(req, res) {
